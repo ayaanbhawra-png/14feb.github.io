@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>will you be my valentine? 💘</title>
+  <style>
+    /* soft, dreamy, romantic */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 50%, #ffe0f0 100%);
+      font-family: 'Segoe UI', 'Poppins', cursive, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* soft falling petals */
+    body::before {
+      content: "🌸🍃🌸🍃🌸";
+      position: fixed;
+      top: -50px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 40px;
+      color: rgba(255, 200, 220, 0.2);
+      white-space: nowrap;
+      pointer-events: none;
+      animation: petals 30s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes petals {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
+      100% { transform: translateY(1000px) rotate(20deg); opacity: 0.1; }
+    }
+
+    /* main card - first page */
+    .card {
+      background: rgba(255, 245, 250, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 48px 24px 48px 24px;
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25),
+                  0 0 0 2px rgba(255, 220, 240, 0.6);
+      max-width: 700px;
+      width: 100%;
+      padding: 40px 25px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: all 0.3s ease;
+    }
+
+    /* letter page - shows all letters */
+    .letter-page {
+      background: rgba(255, 245, 250, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 48px 24px 48px 24px;
+      box-shadow: 0 25px 60px rgba(210, 90, 150, 0.3);
+      max-width: 800px;
+      width: 100%;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 20;
+      border: 2px solid rgba(255, 200, 210, 0.9);
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      font-size: 1.8rem;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 5;
+      animation: floatHeart 8s infinite ease-in-out;
+      color: #ff99bb;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+      50% { transform: translateY(-30px) rotate(10deg); opacity: 0.6; }
+      100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+      color: #cc3366;
+      text-shadow: 2px 2px 0 #ffe0f0;
+      font-weight: 700;
+      font-family: 'Dancing Script', cursive;
+      transform: rotate(-1deg);
+    }
+
+    .heart-big {
+      font-size: 5rem;
+      line-height: 1;
+      margin-bottom: 15px;
+      animation: pulse 1.8s infinite;
+      display: inline-block;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    .question {
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #882244;
+      margin: 20px 0 30px;
+      background: rgba(255, 225, 235, 0.6);
+      padding: 15px 20px;
+      border-radius: 60px 20px 60px 20px;
+      display: inline-block;
+      border: 1px dashed #ffa5b9;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+      margin: 30px 0 20px;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 160px;
+      width: 100%;
+      border: 2px dashed transparent; /* Just for visual debugging - remove if you want */
+    }
+
+    .btn {
+      border: none;
+      background: white;
+      padding: 18px 40px;
+      font-size: 1.9rem;
+      font-weight: 600;
+      border-radius: 50px 15px 50px 15px;
+      cursor: pointer;
+      transition: 0.1s ease;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.05), 0 12px 30px rgba(255, 80, 120, 0.3);
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .btn-yes {
+      background: #ff4d6d;
+      color: white;
+      text-shadow: 1px 1px 0 #b3002d;
+      position: relative;
+      z-index: 30;
+    }
+
+    .btn-yes:active {
+      transform: scale(0.95);
+      background: #ff3355;
+    }
+
+    .btn-no {
+      background: #f0e2e7;
+      color: #66545e;
+      border-color: #dbb6c2;
+      box-shadow: 0 8px 0 #c4a2ad;
+      position: absolute !important;
+      transition: all 0.1s ease;
+      z-index: 40;
+      -webkit-touch-callout: none;
+    }
+
+    /* response box on first page */
+    .response-box {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(255, 245, 250, 0.7);
+      border-radius: 30px 10px 30px 10px;
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(255, 192, 203, 0.7);
+      font-size: 1.8rem;
+      color: #771144;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+    }
+
+    /* letter styles - informal, heartful */
+    .letter-header {
+      font-size: 2.5rem;
+      color: #b34167;
+      font-family: 'Dancing Script', cursive;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #ffb6c1;
+      padding-bottom: 10px;
+      text-align: center;
+    }
+
+    .letter-subheader {
+      font-size: 2rem;
+      color: #a1385f;
+      font-family: 'Dancing Script', cursive;
+      margin: 15px 0 8px 0;
+      padding-left: 10px;
+      border-left: 8px solid #ffb6c1;
+    }
+
+    .love-letter, .sorry-letter {
+      text-align: left;
+      font-size: 1.2rem;
+      line-height: 1.7rem;
+      color: #4a2c2f;
+      background: #fff9fb;
+      padding: 25px 20px;
+      border-radius: 30px 10px 30px 10px;
+      margin: 8px 0 25px 0;
+      box-shadow: inset 0 0 20px #ffe4ec;
+      border: 1px solid #ffc0cb;
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .sorry-letter {
+      background: #fdeff2;
+      border-left: 10px solid #ff9eb5;
+    }
+
+    /* handwritten letter image section */
+    .handwritten-section {
+      margin: 25px 0 20px 0;
+      text-align: center;
+    }
+
+    .handwritten-title {
+      font-size: 2rem;
+      color: #a1385f;
+      font-family: 'Dancing Script', cursive;
+      margin: 15px 0 8px 0;
+      padding-left: 10px;
+      border-left: 8px solid #ffb6c1;
+    }
+
+    .handwritten-image {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 30px 10px 30px 10px;
+      border: 5px solid white;
+      box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+      margin: 15px auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .handwritten-image:hover {
+      transform: scale(1.02);
+    }
+
+    .image-note {
+      font-size: 1rem;
+      color: #b3567a;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #a64d79;
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    .back-btn {
+      background: #d68ba5;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      margin-top: 25px;
+      cursor: pointer;
+      font-family: 'Dancing Script', cursive;
+      transition: 0.2s;
+      border: 1px solid white;
+      width: 100%;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+      background: #c06a8b;
+    }
+
+    .heart-trail {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.8rem;
+      animation: trailFade 1.2s forwards;
+      z-index: 9999;
+    }
+
+    @keyframes trailFade {
+      0% { opacity: 1; transform: scale(0.5) translateY(0); }
+      100% { opacity: 0; transform: scale(1.5) translateY(-60px); }
+    }
+
+    /* mobile improvements */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      
+      .card, .letter-page {
+        padding: 25px 15px;
+      }
+      
+      h1 {
+        font-size: 2.8rem;
+      }
+      
+      .heart-big {
+        font-size: 4rem;
+      }
+      
+      .question {
+        font-size: 1.9rem;
+        padding: 12px 15px;
+        margin: 15px 0 20px;
+      }
+      
+      .btn {
+        padding: 15px 25px;
+        font-size: 1.6rem;
+        min-width: 120px;
+      }
+      
+      .button-container {
+        gap: 15px;
+        min-height: 170px;
+      }
+      
+      .btn-no {
+        font-size: 1.5rem;
+        padding: 13px 20px;
+      }
+      
+      .response-box {
+        font-size: 1.5rem;
+        padding: 15px;
+        min-height: 80px;
+        margin-top: 30px;
+      }
+      
+      .letter-header {
+        font-size: 2.2rem;
+      }
+      
+      .letter-subheader {
+        font-size: 1.8rem;
+      }
+      
+      .handwritten-title {
+        font-size: 1.8rem;
+      }
+      
+      .love-letter, .sorry-letter {
+        font-size: 1.1rem;
+        line-height: 1.6rem;
+        padding: 20px 15px;
+        margin: 8px 0 20px 0;
+      }
+      
+      .handwritten-image {
+        border-radius: 20px 8px 20px 8px;
+      }
+      
+      .signature {
+        font-size: 1.7rem;
+      }
+      
+      .back-btn {
+        font-size: 1.4rem;
+        padding: 12px 20px;
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating hearts background -->
+  <div class="floating-heart" style="top: 15%; left: 8%;">💕</div>
+  <div class="floating-heart" style="top: 70%; left: 12%; animation-delay: -2s;">💖</div>
+  <div class="floating-heart" style="top: 25%; left: 88%; animation-delay: -4s;">💗</div>
+  <div class="floating-heart" style="top: 80%; left: 82%; animation-delay: -1s;">💘</div>
+  <div class="floating-heart" style="top: 45%; left: 20%; animation-delay: -6s;">💞</div>
+
+  <!-- MAIN CARD - will you be my valentine? -->
+  <div id="mainCard" class="card">
+    <div class="heart-big">❤️</div>
+    <h1>you & me</h1>
+    <div class="question">
+      will you be my valentine?
+    </div>
+
+    <div class="button-container" id="buttonContainer">
+      <button class="btn btn-yes" id="yesBtn">YES 💝</button>
+      <button class="btn btn-no" id="noBtn">NO 🌸</button>
+    </div>
+
+    <div class="response-box" id="responseMessage">
+      💌 im waiting for your answer...
+    </div>
+    <div style="margin-top: 15px; font-size: 1.1rem; color: #b3567a; opacity: 0.8;">
+      (the NO button is a little shy 💘)
+    </div>
+  </div>
+
+  <!-- SECOND PAGE - love letter + sorry letter + handwritten image -->
+  <div id="letterPage" class="letter-page">
+    <div class="letter-header">💌 for you</div>
+    
+    <!-- LOVE LETTER SECTION -->
+    <div class="letter-subheader">💘 love letter</div>
+    <div class="love-letter" id="loveLetter">
+hey
+
+i can't meet you i can't call you whenever i want i can't be seen with you i can't tell anyone about us
+
+but i love you 💘
+
+i love you in the quiet moments when i'm alone and your name still finds its way to my lips i love you in the middle of my busy days when suddenly i stop and wonder what you're doing right then i love you in the silence in the waiting in the not knowing when we'll finally catch a break
+
+people don't know about us they don't know how many nights i've stayed up just thinking about you they don't know how many times i've smiled at my phone like an idiot because of something you said they don't know that someone miles away has my whole heart
+
+and that's okay because this isn't for them it's for us
+
+we're not like everyone else we don't get the easy road no public dates no casual hangouts no holding hands without looking over our shoulders first we sacrifice all of that because what we're protecting is more important than what we're giving up
+
+and yeah some days it's heavy some days i just want to be normal some days i'm tired of hiding tired of waiting tired of saying one day and not knowing when that day will come
+
+but then i think of you and i remember why i'm still here
+
+i remember that this love — ours — is real it exists in every thought i have of you in every silent prayer that you're okay in every moment i choose to stay even when staying is hard
+
+so i'll wait not because i have to but because you're worth waiting for
+
+i don't know when we'll stop hiding i don't know when we'll finally get our turn but i know this —
+
+until then i'm yours completely quietly always
+
+yours
+it 💘
+    </div>
+    
+    <!-- SORRY LETTER SECTION -->
+    <div class="letter-subheader">💔 sorry letter</div>
+    <div class="sorry-letter" id="sorryLetter">
+hey
+
+im sorry
+
+i know i hurt you maybe not on purpose but i did and that's on me 🤦‍♂️
+
+im sorry for the times i said things without thinking for the times i was careless with your feelings for the times i made you cry even when you hid it from me 💔
+
+im sorry for the nights you stayed up overthinking because of something i did for the moments you felt alone even when i was right there for every time i made you question if i really care
+
+i do care so much 😭
+
+and i know your past already hurt you enough i know you came to me carrying wounds that werent my fault but became my responsibility to be careful with and still sometimes i wasnt careful enough sometimes i added to the hurt instead of healing it and that kills me 💀
+
+you didnt deserve that not from them and not from me
+
+im not perfect i mess up i say dumb things i act without thinking but im trying im really trying because you matter to me more than anything 😭😭
+
+so this is me saying sorry for everything for all the times i hurt you big or small for every mistake every stupid moment every time i failed you
+
+ill do better i promise 🥰
+
+yours  
+it  
+    </div>
+
+    <!-- HANDWRITTEN LETTER SECTION - IMAGE DISPLAYED DIRECTLY -->
+    <div class="handwritten-title">✍️ handwritten letter</div>
+    <div class="handwritten-section">
+      <img src="C:\Users\ayaan\Downloads\letter.jpeg" alt="Handwritten letter" class="handwritten-image" id="handwrittenImage">
+      <div class="image-note">❤️ from my heart to yours</div>
+    </div>
+    
+    <div class="signature">
+      always ❤️
+    </div>
+    
+    <button id="backBtn" class="back-btn">⟲ back to question</button>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // get elements
+      const mainCard = document.getElementById('mainCard');
+      const letterPage = document.getElementById('letterPage');
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const responseEl = document.getElementById('responseMessage');
+      const buttonContainer = document.getElementById('buttonContainer');
+      const backBtn = document.getElementById('backBtn');
+      const handwrittenImage = document.getElementById('handwrittenImage');
+
+      // YOUR HANDWRITTEN LETTER IMAGE LINK - REPLACE THIS WITH YOUR UPLOADED IMAGE URL
+      // handwrittenImage.src = "C:\Users\ayaan\Downloads\letter.jpeg";  // ← UNCOMMENT AND PASTE YOUR LINK HERE
+
+      // sweet messages
+      const yesMessages = [
+        "💖 yay! you said yes! 💖",
+        "🥰 i knew it! you're the best 🥰",
+        "💘 opening your letters now 💘",
+        "🌸✨ yes! here's my heart ✨🌸"
+      ];
+
+      const noRunawayMessages = [
+        "💭 almost got me! try yes instead 💭",
+        "🌸 too slow! the no button is shy 🌸",
+        "😊 you can't catch me 😊",
+        "💞 just click yes already 💞",
+        "🥺 give up and click yes 🥺"
+      ];
+
+      function randomMsg(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      // heart trail
+      function createHeartTrail(x, y, emoji = '❤️') {
+        const heart = document.createElement('div');
+        heart.className = 'heart-trail';
+        heart.innerText = emoji;
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+        heart.style.color = ['#ff4d6d', '#ff8c9a', '#ffb3c6', '#ff99bb'][Math.floor(Math.random() * 4)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+      }
+
+      // FIXED: Move no button function - SIMPLE AND RELIABLE
+      function moveNoButton() {
+        // Get container dimensions
+        const containerRect = buttonContainer.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+        
+        // Calculate safe boundaries (leave 10px margin)
+        const maxLeft = containerRect.width - btnRect.width - 20;
+        const maxTop = containerRect.height - btnRect.height - 20;
+        
+        // Only move if there's enough space
+        if (maxLeft > 20 && maxTop > 20) {
+          // Generate random position
+          const newLeft = 10 + Math.random() * maxLeft;
+          const newTop = 10 + Math.random() * maxTop;
+          
+          // Apply new position
+          noBtn.style.left = newLeft + 'px';
+          noBtn.style.top = newTop + 'px';
+          noBtn.style.position = 'absolute';
+          
+          // Show playful message
+          responseEl.innerText = randomMsg(noRunawayMessages);
+          responseEl.style.background = "rgba(250, 225, 235, 0.9)";
+          
+          // Heart trail at button location
+          createHeartTrail(btnRect.left + btnRect.width/2, btnRect.top + btnRect.height/2, '💨');
+          
+          console.log('Button moved to:', newLeft, newTop); // For debugging
+        }
+      }
+
+      // Initialize no button position
+      function initNoButtonPosition() {
+        // Set container as relative for absolute positioning
+        buttonContainer.style.position = 'relative';
+        buttonContainer.style.minHeight = '170px';
+        
+        // Position no button initially to the right of YES button
+        setTimeout(() => {
+          const containerRect = buttonContainer.getBoundingClientRect();
+          const yesRect = yesBtn.getBoundingClientRect();
+          
+          // Position to the right of YES button
+          const yesRight = yesRect.right - containerRect.left;
+          const newLeft = Math.min(yesRight + 40, containerRect.width - 150);
+          
+          noBtn.style.left = newLeft + 'px';
+          noBtn.style.top = '20px';
+          noBtn.style.position = 'absolute';
+          
+          console.log('NO button initialized at:', newLeft); // For debugging
+        }, 200);
+      }
+
+      // Make sure button container has position relative
+      buttonContainer.style.position = 'relative';
+
+      // YES button click
+      yesBtn.addEventListener('click', function(e) {
+        // heart explosion
+        for (let i = 0; i < 15; i++) {
+          setTimeout(() => {
+            const x = e.clientX + (Math.random() - 0.5) * 300;
+            const y = e.clientY + (Math.random() - 0.5) * 200;
+            const hearts = ['❤️', '💖', '💘', '💝', '💗', '💓', '💕', '🌸', '🌷'];
+            createHeartTrail(x, y, hearts[Math.floor(Math.random() * hearts.length)]);
+          }, i * 30);
+        }
+
+        responseEl.innerText = randomMsg(yesMessages);
+        
+        // hide main card, show letter page
+        setTimeout(() => {
+          mainCard.style.display = 'none';
+          letterPage.style.display = 'block';
+          
+          // scroll to top
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          
+          // more hearts
+          for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+              createHeartTrail(
+                window.innerWidth / 2 + (Math.random() - 0.5) * 400,
+                window.innerHeight / 2 + (Math.random() - 0.5) * 200,
+                '💌'
+              );
+            }, i * 50);
+          }
+        }, 300);
+      });
+
+      // YES button touch for mobile
+      yesBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        yesBtn.click();
+      });
+
+      // FIXED: NO button events - MULTIPLE WAYS TO TRIGGER
+      
+      // 1. Move on mouse enter
+      noBtn.addEventListener('mouseenter', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButton();
+      });
+
+      // 2. Move on click
+      noBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButton();
+        
+        // Create heart at click location
+        createHeartTrail(e.clientX, e.clientY, '💢');
+        
+        // Make YES button pulse
+        yesBtn.style.animation = "pulse 0.8s infinite";
+        setTimeout(() => yesBtn.style.animation = "", 2000);
+      });
+
+      // 3. Move on touch for mobile
+      noBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveNoButton();
+        
+        // Get touch location
+        if (e.touches.length > 0) {
+          createHeartTrail(e.touches[0].clientX, e.touches[0].clientY, '💢');
+        }
+        
+        // Make YES button pulse
+        yesBtn.style.animation = "pulse 0.8s infinite";
+        setTimeout(() => yesBtn.style.animation = "", 2000);
+      });
+
+      // 4. Move on mouse move (for extra trickiness)
+      noBtn.addEventListener('mousemove', function(e) {
+        if (Math.random() < 0.2) { // 20% chance to move on mousemove
+          e.preventDefault();
+          e.stopPropagation();
+          moveNoButton();
+        }
+      });
+
+      // back button
+      backBtn.addEventListener('click', function() {
+        letterPage.style.display = 'none';
+        mainCard.style.display = 'block';
+        
+        responseEl.innerText = '💌 welcome back! still my valentine? 💌';
+        
+        // Reset NO button position
+        setTimeout(() => {
+          const containerRect = buttonContainer.getBoundingClientRect();
+          const yesRect = yesBtn.getBoundingClientRect();
+          
+          const yesRight = yesRect.right - containerRect.left;
+          const newLeft = Math.min(yesRight + 40, containerRect.width - 150);
+          
+          noBtn.style.left = newLeft + 'px';
+          noBtn.style.top = '20px';
+        }, 100);
+        
+        // scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // hearts
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            createHeartTrail(
+              window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+              window.innerHeight / 2 + (Math.random() - 0.5) * 150,
+              '🌸'
+            );
+          }, i * 40);
+        }
+      });
+
+      backBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        backBtn.click();
+      });
+
+      // mouse trail for desktop
+      document.body.addEventListener('mousemove', function(e) {
+        if (window.innerWidth > 768 && Math.random() < 0.05) {
+          createHeartTrail(e.clientX, e.clientY, '❤️');
+        }
+      });
+
+      // Initialize everything when page loads
+      window.addEventListener('load', function() {
+        console.log('Page loaded, initializing NO button...');
+        initNoButtonPosition();
+        responseEl.innerText = "💌 im waiting for your answer...";
+        
+        // initial hearts
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            createHeartTrail(
+              window.innerWidth / 2 + (Math.random() - 0.5) * 300,
+              window.innerHeight / 2 + (Math.random() - 0.5) * 200,
+              '🌸'
+            );
+          }, i * 100);
+        }
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', function() {
+        if (mainCard.style.display !== 'none') {
+          setTimeout(() => {
+            const containerRect = buttonContainer.getBoundingClientRect();
+            const noRect = noBtn.getBoundingClientRect();
+            
+            // Ensure NO button stays within container
+            let left = parseInt(noBtn.style.left) || 0;
+            let top = parseInt(noBtn.style.top) || 20;
+            
+            const maxLeft = containerRect.width - noRect.width - 20;
+            const maxTop = containerRect.height - noRect.height - 20;
+            
+            if (left > maxLeft) left = maxLeft;
+            if (left < 10) left = 10;
+            if (top > maxTop) top = maxTop;
+            if (top < 10) top = 10;
+            
+            noBtn.style.left = left + 'px';
+            noBtn.style.top = top + 'px';
+          }, 100);
+        }
+      });
+
+    })();
+  </script>
+
+  <!-- subtle credit -->
+  <div style="position: fixed; bottom: 8px; right: 12px; color: #d47a8c; font-size: 14px; opacity: 0.5; font-family: 'Dancing Script', cursive; z-index: 100;">
+    with love, for it 💕
+  </div>
+</body>
+</html>
